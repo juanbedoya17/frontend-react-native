@@ -14,7 +14,7 @@ const EmocionToIdMap: any = {
 
 export const GuardarEmocionAPI = async (userId: number, mood: string) => {
     const idEmocion = EmocionToIdMap[mood];
-    await fetch(`${API_BASE_URL}/RegistroEmociones`, {
+    await fetch(`${API_BASE_URL}/api/RegistroEmociones`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -29,7 +29,7 @@ export const GuardarEmocionAPI = async (userId: number, mood: string) => {
 export const getHistorialEmociones = async (userId: number) => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/RegistroEmociones/historial/${userId}`
+      `${API_BASE_URL}/api/RegistroEmociones/historial/${userId}`
     );
 
     if (!response.ok) {

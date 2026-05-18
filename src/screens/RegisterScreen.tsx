@@ -24,14 +24,19 @@ export default function RegisterScreen({ navigation }: Props) {
   const handleRegister = async () => {
   try {
     const data = await RegisterUser(username, email, password);
-
     alert("✅ Registro exitoso. ¡Ahora inicia sesión!");
     navigation.navigate("Login");
 
-  } catch (error) {
+} catch (error: any) {
     console.error(error);
-    alert("❌ Error con la conexión a la API");
-  }
+    const mensaje = error?.message || "Error desconocido";
+    
+    if (mensaje.includes("already") || mensaje.includes("duplicate") || mensaje.includes("unique") || mensaje.includes("Correo")) {
+        alert("❌ Este correo ya está registrado. Intenta con otro.");
+    } else {
+        alert("❌ Error al registrarse. Intenta de nuevo.");
+    }
+}
 };
 
   return (
