@@ -2,7 +2,7 @@ import { API_BASE_URL } from "../types/constants";
 
 
 export const RegisterUser = async (username: string, email: string, password: string) => {
-  const response = await fetch(`${API_BASE_URL}/Usuarios/registro`, {
+  const response = await fetch(`${API_BASE_URL}/api/Usuarios/registro`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"

@@ -1,1 +1,1 @@
-export const API_BASE_URL = 'http://192.168.137.83:5218/api';
+export const API_BASE_URL = 'https://backend-mood-up-final.onrender.com';
